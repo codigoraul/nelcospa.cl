@@ -1,0 +1,32 @@
+---
+import { enTerreno } from '../data/site.js';
+import { pick, srcset } from '../lib/img.js';
+const [big, ...rest] = enTerreno.fotos;
+const ws = [480, 800, 1280];
+---
+<section class="section section-sand" id="en-terreno">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{enTerreno.eyebrow}</p>
+      <h2>{enTerreno.title}</h2>
+      <p>{enTerreno.text}</p>
+    </div>
+    <div class="mosaic">
+      <a class="mosaic-item mosaic-big reveal" href={big.href}>
+        <img src={pick(big.src, 1280)} srcset={srcset(big.src, ws)} sizes="(max-width: 760px) 92vw, 760px" alt={big.alt} width="1280" height="720" loading="lazy" decoding="async" />
+        <span class="mosaic-cap">{big.cap} <b aria-hidden="true">→</b></span>
+      </a>
+      {rest.map((f) => (
+        <a class="mosaic-item reveal" href={f.href}>
+          <img src={pick(f.src, 800)} srcset={srcset(f.src, ws)} sizes="(max-width: 760px) 92vw, 420px" alt={f.alt} width="800" height="450" loading="lazy" decoding="async" />
+          <span class="mosaic-cap">{f.cap} <b aria-hidden="true">→</b></span>
+        </a>
+      ))}
+      <a class="mosaic-item mosaic-tile reveal" href="/galeria/">
+        <span class="mosaic-tile__k">Galería</span>
+        <span class="mosaic-tile__t">Ver todas las fotos</span>
+        <b aria-hidden="true">→</b>
+      </a>
+    </div>
+  </div>
+</section>

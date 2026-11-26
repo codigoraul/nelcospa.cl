@@ -1,0 +1,58 @@
+---
+import { site, servicios } from '../data/site.js';
+const phoneHref = site.phone ? `https://wa.me/${site.phone}` : '';
+const phoneText = site.phoneLabel || (site.phone ? `+${site.phone}` : '');
+---
+<section class="section">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Escríbenos</p>
+      <h2>Cuéntanos de tu proyecto</h2>
+      <p>Indica qué necesitas, dónde está la obra y en qué plazo. Te respondemos con una cotización.</p>
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        {site.phone && (
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" /></svg>
+            <a href={phoneHref} target="_blank" rel="noopener">{phoneText}</a>
+          </li>
+        )}
+        <li>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          <span>Casa matriz: {site.address.street}, {site.address.commune}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          <span>Planta de áridos: comuna de Melipilla</span>
+        </li>
+      </ul>
+      <div class="social">
+        <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+
+    <form class="form" id="form" data-email={site.email} novalidate>
+      <label>Nombre
+        <input name="nombre" type="text" autocomplete="name" required />
+      </label>
+      <label>Teléfono o correo
+        <input name="contacto" type="text" autocomplete="tel" required />
+      </label>
+      <label>Servicio
+        <select name="servicio" id="servicio">
+          {servicios.map((s) => <option value={s.title}>{s.title}</option>)}
+          <option value="Otro">Otro</option>
+        </select>
+      </label>
+      <label>Mensaje
+        <textarea name="mensaje" rows="4" placeholder="Ubicación de la obra, cantidad o equipo requerido, plazos…" required></textarea>
+      </label>
+      <button class="btn" type="submit">Enviar consulta</button>
+      <p class="form-note" id="form-note" role="status">Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
+    </form>
+  </div>
+</section>

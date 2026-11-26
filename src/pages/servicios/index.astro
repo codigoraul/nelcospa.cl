@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Servicios from '../../components/Servicios.astro';
+import Maquinaria from '../../components/Maquinaria.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { pages } from '../../data/site.js';
+import { getContent } from '../../lib/wp.js';
+
+const { servicios, flota } = await getContent();
+---
+<Layout title={pages.servicios.title} description={pages.servicios.description}>
+  <PageHero
+    eyebrow="Servicios"
+    title="Movimiento de tierras, áridos y maquinaria"
+    lead="Tres servicios que se complementan: la tierra se mueve, el material llega y la maquinaria trabaja en tu obra."
+    crumbs={[{ label: 'Servicios' }]}
+    bg="/assets/img/hero-planta-excavadora-1920.webp"
+    bgSm="/assets/img/hero-planta-excavadora-768.webp"
+    bgPos="center"
+  />
+  <Servicios items={servicios} heading={false} />
+  <Maquinaria items={flota} />
+  <CtaBand />
+</Layout>

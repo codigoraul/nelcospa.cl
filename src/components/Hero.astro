@@ -1,0 +1,43 @@
+---
+import { hero, heroSlides } from '../data/site.js';
+import { W, pick, srcset } from '../lib/img.js';
+---
+<section class="hero" aria-roledescription="carrusel" aria-label="Fotos de Nelco SpA">
+  <div class="hero-slides">
+    {heroSlides.map((s, i) => (
+      <img
+        class:list={['hero-slide', { active: i === 0 }]}
+        src={pick(s.src, 1280)}
+        srcset={srcset(s.src, W.hero)}
+        sizes="100vw"
+        alt={s.alt}
+        width="1920"
+        height="960"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : undefined}
+        decoding="async"
+        style={`object-position:${s.pos}`}
+      />
+    ))}
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-in">
+    <p class="eyebrow">{hero.eyebrow}</p>
+    <h1>{hero.title}</h1>
+    <p class="lead">{hero.lead}</p>
+    <div class="hero-cta">
+      <a class="btn" href="/contacto/">Solicitar cotización</a>
+      <a class="btn btn-ghost" href="/servicios/">Ver servicios</a>
+    </div>
+    <ul class="hero-points">
+      {hero.points.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+  <div class="container hero-dots-wrap">
+    <div class="hero-dots" role="group" aria-label="Elegir foto">
+      {heroSlides.map((_, i) => (
+        <button type="button" class:list={['hero-dot', { active: i === 0 }]} aria-label={`Ver foto ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} data-i={i}></button>
+      ))}
+    </div>
+  </div>
+</section>

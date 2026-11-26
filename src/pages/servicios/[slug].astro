@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Masonry from '../../components/Masonry.astro';
+import { servicioDetalle } from '../../data/site.js';
+import { getContent } from '../../lib/wp.js';
+import { W, pick, srcset } from '../../lib/img.js';
+
+export async function getStaticPaths() {
+  const { servicios } = await getContent();
+  return servicios.map((s) => ({ params: { slug: s.slug }, props: { s, otros: servicios.filter((o) => o.slug !== s.slug) } }));
+}
+
+const { s, otros } = Astro.props;
+const d = servicioDetalle[s.slug] || {};
+const body = d.body || [s.text];
+const heroBg = {
+  'movimiento-de-tierras': { src: '/assets/img/obra/komatsu-cargando-camion-1600.webp', sm: '/assets/img/obra/komatsu-cargando-camion-800.webp', pos: 'center 45%' },
+  'venta-de-aridos': { src: '/assets/img/obra/scania-rojo-planta-1600.webp', sm: '/assets/img/obra/scania-rojo-planta-800.webp', pos: 'center 60%' },
+  'arriendo-de-maquinaria': { src: '/assets/img/obra/scania-cama-baja-excavadora-1600.webp', sm: '/assets/img/obra/scania-cama-baja-excavadora-800.webp', pos: '70% 55%' },
+}[s.slug];
+---
+<Layout title={d.seoTitle || `${s.title} | Nelco SpA`} description={d.seoDescription || s.text}>
+  <PageHero
+    eyebrow="Servicio"
+    title={s.title}
+    lead={d.lead || s.text}
+    crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: s.title }]}
+    bg={heroBg?.src}
+    bgSm={heroBg?.sm}
+    bgPos={heroBg?.pos}
+    credit={heroBg?.credit}
+  />
+  <section class="section">
+    <div class="container split split-media">
+      <div class="about">
+        {body.map((p) => <p>{p}</p>)}
+        {d.bullets && (
+          <ul class="ticks">
+            {d.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        )}
+        <div class="actions">
+          <a class="btn" href={`/contacto/?servicio=${encodeURIComponent(s.title)}`}>Cotizar {s.title.toLowerCase()}</a>
+        </div>
+      </div>
+      {d.image && (
+        <figure class="media reveal">
+          <img src={pick(d.image, 768)} srcset={srcset(d.image, W.hero)} sizes="(max-width: 900px) 92vw, 620px" alt={d.imageAlt || s.title} width="1920" height="960" loading="lazy" />
+        </figure>
+      )}
+    </div>
+  </section>
+  {d.fotos?.length > 0 && (
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Galería</p>
+          <h2>{s.title} en terreno</h2>
+        </div>
+        <Masonry fotos={d.fotos} />
+      </div>
+    </section>
+  )}
+  <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+    <button type="button" class="lb-close" aria-label="Cerrar">×</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Foto anterior">‹</button>
+    <img id="lb-img" alt="" />
+    <button type="button" class="lb-nav lb-next" aria-label="Foto siguiente">›</button>
+    <p id="lb-cap"></p>
+  </dialog>
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">También ofrecemos</p>
+        <h2>Otros servicios</h2>
+      </div>
+      <div class="cards cards-2">
+        {otros.map((o) => <ServiceCard s={o} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand service={s.title} />
+</Layout>

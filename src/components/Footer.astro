@@ -1,0 +1,46 @@
+---
+import { site, servicios } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <img class="foot-logo" src="/assets/img/logo-white.webp" alt="Nelco SpA" width="386" height="120" />
+      <p class="foot-text">Empresa familiar de movimiento de tierras, venta de áridos y arriendo de maquinaria.</p>
+    </div>
+    <div>
+      <h3>Páginas</h3>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/nosotros/">Nosotros</a></li>
+        <li><a href="/servicios/">Servicios</a></li>
+        <li><a href="/galeria/">Galería</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Servicios</h3>
+      <ul>
+        {servicios.map((s) => <li><a href={`/servicios/${s.slug}/`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.phone && <li><a href={`https://wa.me/${site.phone}`} target="_blank" rel="noopener">{site.phoneLabel || `+${site.phone}`}</a></li>}
+        <li>{site.address.street}, {site.address.commune}</li>
+        <li class="foot-social">
+          <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a href={site.facebook} target="_blank" rel="noopener">Facebook</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="container foot-bar-in">
+      <p>© {year} Nelco SpA · El Quisco, Chile</p>
+      <p>Diseño web: <a href={site.designer.url} target="_blank" rel="noopener">{site.designer.name}</a></p>
+    </div>
+  </div>
+</footer>

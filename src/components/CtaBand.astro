@@ -1,0 +1,14 @@
+---
+const { title = '¿Necesitas cotizar tu obra?', text = 'Cuéntanos qué necesitas mover, dónde y en qué plazo.', service = '' } = Astro.props;
+const href = service ? `/contacto/?servicio=${encodeURIComponent(service)}` : '/contacto/';
+---
+<section class="cta-band">
+  <img class="cta-band__bg" src="/assets/img/obra/scania-azul-cargador-1280.webp" srcset="/assets/img/obra/scania-azul-cargador-768.webp 768w, /assets/img/obra/scania-azul-cargador-1280.webp 1280w, /assets/img/obra/scania-azul-cargador-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+  <div class="container cta-in">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="btn" href={href}>Solicitar cotización</a>
+  </div>
+</section>

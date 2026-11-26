@@ -1,0 +1,33 @@
+---
+import { servicios } from '../data/site.js';
+
+const path = Astro.url.pathname;
+const cur = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header" id="top">
+  <div class="container header-in">
+    <a class="brand" href="/" aria-label="Nelco SpA, inicio">
+      <img src="/assets/img/logo-dark.webp" alt="Nelco SpA, movimiento de tierra y áridos" width="386" height="120" />
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+    <nav id="menu" class="nav" aria-label="Principal">
+      <a href="/" class:list={[{ current: cur('/') }]} aria-current={cur('/') ? 'page' : undefined}>Inicio</a>
+      <a href="/nosotros/" class:list={[{ current: cur('/nosotros/') }]} aria-current={cur('/nosotros/') ? 'page' : undefined}>Nosotros</a>
+      <div class="has-sub">
+        <a href="/servicios/" class:list={[{ current: cur('/servicios/') }]} aria-current={cur('/servicios/') ? 'page' : undefined}>Servicios</a>
+        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-servicios" aria-label="Mostrar servicios">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <ul class="sub" id="sub-servicios">
+          {servicios.map((s) => (
+            <li><a href={`/servicios/${s.slug}/`} class:list={[{ current: cur(`/servicios/${s.slug}/`) }]}>{s.title}</a></li>
+          ))}
+        </ul>
+      </div>
+      <a href="/galeria/" class:list={[{ current: cur('/galeria/') }]} aria-current={cur('/galeria/') ? 'page' : undefined}>Galería</a>
+      <a class="btn btn-sm" href="/contacto/">Contacto</a>
+    </nav>
+  </div>
+</header>

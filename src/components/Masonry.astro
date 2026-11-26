@@ -1,0 +1,28 @@
+---
+// Galería tipo mosaico (masonry) en 4 columnas, cada foto con su proporción natural.
+// Las fotos se reparten en la columna más baja para que queden parejas.
+// Los botones .g-item abren el visor #lightbox (ver src/scripts/main.js).
+import { W, pick, srcset } from '../lib/img.js';
+import { dims } from '../data/img-dims.js';
+const { fotos = [], eager = 0, cols = 4 } = Astro.props;
+const columns = Array.from({ length: cols }, () => ({ h: 0, items: [] }));
+fotos.forEach((f, i) => {
+  const [w, h] = dims[f.src] || [800, 600];
+  const c = columns.reduce((a, b) => (b.h < a.h - 0.01 ? b : a));
+  c.items.push({ ...f, w, h, i });
+  c.h += h / w + 0.04;
+});
+---
+<div class="masonry">
+  {columns.map((c) => (
+    <ul class="masonry-col">
+      {c.items.map((f) => (
+        <li class="masonry-item reveal">
+          <button type="button" class="g-item" data-src={pick(f.src, 1600)} data-alt={f.alt} data-i={f.i} aria-label={`Ampliar foto: ${f.alt}`}>
+            <img src={pick(f.src, 800)} srcset={srcset(f.src, W.gal)} sizes="(max-width: 700px) 46vw, 320px" alt={f.alt} width={f.w} height={f.h} loading={f.i < eager ? 'eager' : 'lazy'} decoding="async" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>

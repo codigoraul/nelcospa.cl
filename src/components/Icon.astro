@@ -1,0 +1,27 @@
+---
+const { name = 'tierras' } = Astro.props;
+---
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name === 'aridos' ? (
+    <>
+      <path d="M4 40L18 14l9 14 6-9 11 21z" />
+      <path d="M14 40h.01M26 40h.01M36 40h.01" />
+    </>
+  ) : name === 'maquinaria' ? (
+    <>
+      <path d="M4 34h26v-8H12l-4 8" />
+      <path d="M30 30l10-18 4 2-8 16" />
+      <path d="M34 22l8 4" />
+      <circle cx="12" cy="38" r="3" />
+      <circle cx="24" cy="38" r="3" />
+    </>
+  ) : (
+    <>
+      <path d="M6 36h22l6-14h-9l-4 8" />
+      <path d="M28 36l8-20 6 3-5 17" />
+      <circle cx="12" cy="40" r="3" />
+      <circle cx="26" cy="40" r="3" />
+      <path d="M4 44h40" />
+    </>
+  )}
+</svg>

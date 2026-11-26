@@ -1,0 +1,21 @@
+---
+const { eyebrow, title, lead, crumbs = [], bg, bgSm, bgPos, credit } = Astro.props;
+---
+<section class={bg ? 'page-hero page-hero--img' : 'page-hero'}>
+  {bg && (
+    <picture class="page-hero__bg">
+      <source media="(max-width: 640px)" srcset={bgSm || bg} />
+      <img src={bg} alt="" fetchpriority="high" decoding="async" style={`object-position:${bgPos || 'center'}`} />
+    </picture>
+  )}
+  <div class="container">
+    <nav class="crumbs" aria-label="Ruta">
+      <a href="/">Inicio</a>
+      {crumbs.map((c) => (<><span aria-hidden="true">/</span>{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>))}
+    </nav>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {credit && <p class="hero-credit">Foto: <a href={credit.url} target="_blank" rel="noopener nofollow">{credit.author}</a> · <a href={credit.licenseUrl} target="_blank" rel="noopener nofollow">{credit.license}</a></p>}
+</section>

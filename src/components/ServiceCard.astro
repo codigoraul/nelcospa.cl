@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { W, pick, srcset } from '../lib/img.js';
+const { s, reveal = false } = Astro.props;
+---
+<a class:list={['card', 'card-link', 'card-photo', { reveal }]} href={`/servicios/${s.slug}/`}>
+  {s.image && (
+    <div class="card-media">
+      <img src={pick(s.image, 400)} srcset={srcset(s.image, W.card)} sizes="(max-width: 960px) 92vw, 620px" alt={s.imageAlt || s.title} width="800" height="500" loading="lazy" decoding="async" />
+      {s.icon && <span class="icon icon-badge"><Icon name={s.icon} /></span>}
+    </div>
+  )}
+  <div class="card-body">
+    {!s.image && s.icon && <span class="icon"><Icon name={s.icon} /></span>}
+    <h3>{s.title}</h3>
+    <p>{s.text}</p>
+    <span class="more">Ver servicio →</span>
+  </div>
+</a>

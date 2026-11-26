@@ -1,0 +1,25 @@
+---
+const { items = [] } = Astro.props;
+---
+<section class="section section-dark section-photo" id="maquinaria">
+  <img class="section-photo__bg" src="/assets/img/obra/scania-cama-baja-excavadora-1280.webp" srcset="/assets/img/obra/scania-cama-baja-excavadora-768.webp 768w, /assets/img/obra/scania-cama-baja-excavadora-1280.webp 1280w, /assets/img/obra/scania-cama-baja-excavadora-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Maquinaria disponible</p>
+      <h2>Equipos para cada etapa de la obra</h2>
+      <p>Trabajamos con maquinaria y camiones de nuestra flota. Cuéntanos qué necesitas mover, dónde y en qué plazo, y te proponemos el equipo adecuado.</p>
+      <a class="btn" href="/contacto/?servicio=Arriendo%20de%20maquinaria">Consultar disponibilidad</a>
+    </div>
+    <ul class="fleet">
+      {items.map((m, i) => (
+        <li>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

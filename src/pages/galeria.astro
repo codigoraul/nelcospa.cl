@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Masonry from '../components/Masonry.astro';
+import { galeria, pages } from '../data/site.js';
+---
+<Layout title={pages.galeria.title} description={pages.galeria.description}>
+  <PageHero
+    eyebrow="Galería"
+    title="Nuestra maquinaria y planta"
+    lead="Camiones, cargadores y excavadoras en operación."
+    crumbs={[{ label: 'Galería' }]}
+    bg="/assets/img/galeria/g4-flota-scania-1600.webp"
+    bgSm="/assets/img/galeria/g4-flota-scania-800.webp"
+    bgPos="center 60%"
+  />
+  <section class="section">
+    <div class="container">
+      <Masonry fotos={galeria} eager={4} />
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+    <button type="button" class="lb-close" aria-label="Cerrar">×</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Foto anterior">‹</button>
+    <img id="lb-img" alt="" />
+    <button type="button" class="lb-nav lb-next" aria-label="Foto siguiente">›</button>
+    <p id="lb-cap"></p>
+  </dialog>
+
+  <CtaBand />
+</Layout>

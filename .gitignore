@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-prueba/
+_to_delete/
+.astro/
+.env
+.DS_Store
