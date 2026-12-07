@@ -1,25 +1,26 @@
-# Compila el sitio y lo sube por FTP al hosting (iHosting / cPanel) en cada push a main.
-# Secrets necesarios (GitHub → Settings → Secrets and variables → Actions):
-#   FTP_SERVER      ej. ftp.nelcospa.cl
-#   FTP_USERNAME    usuario FTP de cPanel
-#   FTP_PASSWORD    contraseña de ese usuario
-# La cuenta FTP ya parte en public_html, así que server-dir es relativo a esa carpeta.
-# Para publicar en la raíz del dominio, cambia server-dir a ./
-name: Deploy por FTP
+# Compila el sitio y deja el resultado en la rama "deploy" en cada push a main.
+# iHosting bloquea el FTP desde fuera de Chile, así que no subimos nada desde aquí:
+# el cPanel (Git Version Control) clona la rama "deploy" y su .cpanel.yml copia
+# los archivos a public_html/prueba.
+# Para publicar: git push, y en cPanel > Git Version Control > Manage > Pull or Deploy
+# presiona "Update from Remote" y luego "Deploy HEAD Commit".
+name: Build a rama deploy
 
-# Desactivado: iHosting bloquea FTP desde fuera de Chile. Se publica con `npm run deploy`.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
   group: deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    # Corre en el Mac de Raul (runner propio, IP chilena) porque iHosting bloquea FTP desde el extranjero.
-    # Para volver a los servidores de GitHub: runs-on: ubuntu-latest
-    runs-on: self-hosted
+  build:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -31,14 +32,14 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Subir dist/ por FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Agregar .cpanel.yml al build
+        run: cp cpanel/.cpanel.yml dist/.cpanel.yml
+
+      - name: Publicar dist/ en la rama deploy
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          port: 21
-          timeout: 120000
-          local-dir: ./dist/
-          server-dir: ./prueba/
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./dist
+          enable_jekyll: true
+          commit_message: "Build ${{ github.sha }}"

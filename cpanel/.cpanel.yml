@@ -1,0 +1,12 @@
+# Lo usa Git Version Control del cPanel (rama "deploy").
+# Al presionar "Deploy HEAD Commit" copia el sitio compilado a public_html/prueba
+# y deja permisos web (carpetas 755, archivos 644).
+# Para publicar en la raíz del dominio cambia DEPLOYPATH a $HOME/public_html
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/prueba
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/tar --exclude=./.git --exclude=./.cpanel.yml --exclude=./.nojekyll -cf - . | /bin/tar -xf - -C $DEPLOYPATH
+    - /bin/find $DEPLOYPATH -type d -exec /bin/chmod 755 {} +
+    - /bin/find $DEPLOYPATH -type f -exec /bin/chmod 644 {} +
