@@ -7,9 +7,8 @@
 # Para publicar en la raíz del dominio, cambia server-dir a ./
 name: Deploy por FTP
 
+# Desactivado: iHosting bloquea FTP desde fuera de Chile. Se publica con `npm run deploy`.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -18,7 +17,9 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Corre en el Mac de Raul (runner propio, IP chilena) porque iHosting bloquea FTP desde el extranjero.
+    # Para volver a los servidores de GitHub: runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
 

@@ -8,10 +8,10 @@ const { items = [], heading = true } = Astro.props;
       <div class="section-head">
         <p class="eyebrow">Servicios</p>
         <h2>Lo que hacemos</h2>
-        <p>Tres servicios que se complementan: la tierra se mueve, el material llega y la maquinaria trabaja en tu obra.</p>
+        <p>Servicios que se complementan: la tierra se mueve, el material y el agua llegan, y la maquinaria trabaja en tu obra.</p>
       </div>
     )}
-    <div class="cards">
+    <div class="cards cards-4">
       {items.map((s) => <ServiceCard s={s} reveal />)}
     </div>
   </div>

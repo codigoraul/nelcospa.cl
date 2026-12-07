@@ -100,6 +100,10 @@ safe(() => {
   if (!want) return;
   const opt = [...sel.options].find((o) => o.value.toLowerCase() === want.toLowerCase());
   if (opt) sel.value = opt.value;
+  // ?material= (desde los tipos de áridos): deja el mensaje empezado
+  const mat = new URLSearchParams(window.location.search).get('material');
+  const txt = document.querySelector('textarea[name="mensaje"]');
+  if (mat && txt && !txt.value) txt.value = `Hola, quiero cotizar ${mat}. Cantidad aproximada: ___ m³. Ubicación de la obra: ___`;
 });
 
 // Galería: visor ampliado

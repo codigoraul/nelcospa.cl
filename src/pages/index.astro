@@ -5,6 +5,7 @@ import Servicios from '../components/Servicios.astro';
 import EnTerreno from '../components/EnTerreno.astro';
 import Maquinaria from '../components/Maquinaria.astro';
 import CtaBand from '../components/CtaBand.astro';
+import NelParts from '../components/NelParts.astro';
 import { getContent } from '../lib/wp.js';
 
 // Servicios y flota vienen de WordPress si WP_URL está definido; si no, de src/data/site.js
@@ -15,5 +16,6 @@ const { servicios, flota } = await getContent();
   <Servicios items={servicios} />
   <EnTerreno />
   <Maquinaria items={flota} />
+  <NelParts />
   <CtaBand />
 </Layout>

@@ -20,13 +20,22 @@ import { nosotros, pages } from '../data/site.js';
     <div class="container split split-media">
       <div class="about">
         {nosotros.paragraphs.map((p) => <p>{p}</p>)}
-        <ul class="ticks">
-          {nosotros.ticks.map((t) => <li>{t}</li>)}
-        </ul>
       </div>
       <figure class="media reveal">
         <img src={pick('/assets/img/galeria/g4-flota-scania.webp', 800)} srcset={srcset('/assets/img/galeria/g4-flota-scania.webp', W.gal)} sizes="(max-width: 900px) 92vw, 620px" alt="Flota de camiones Scania de Nelco en ruta" width="1600" height="900" loading="lazy" />
       </figure>
+    </div>
+  </section>
+  <section class="section section-sand">
+    <div class="container">
+      <div class="pilares">
+        {nosotros.pilares.map((p) => (
+          <article class="card pilar reveal">
+            <h2>{p.title}</h2>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
   <Ubicacion />

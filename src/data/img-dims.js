@@ -63,5 +63,25 @@ export const dims = {
  "/assets/img/obra/wa-scania-rojo-planta.webp": [
   800,
   1067
+ ],
+ "/assets/img/obra/scania-540-komatsu-tajo.webp": [
+  800,
+  450
+ ],
+ "/assets/img/obra/flota-scania-noche.webp": [
+  800,
+  450
+ ],
+ "/assets/img/obra/komatsu-cargando-scania-96.webp": [
+  800,
+  450
+ ],
+ "/assets/img/obra/patio-aridos-aereo.webp": [
+  800,
+  450
+ ],
+ "/assets/img/obra/cargador-wa270-scania-rojo.webp": [
+  800,
+  450
  ]
 };

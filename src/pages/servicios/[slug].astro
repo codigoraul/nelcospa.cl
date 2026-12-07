@@ -20,6 +20,7 @@ const heroBg = {
   'movimiento-de-tierras': { src: '/assets/img/obra/komatsu-cargando-camion-1600.webp', sm: '/assets/img/obra/komatsu-cargando-camion-800.webp', pos: 'center 45%' },
   'venta-de-aridos': { src: '/assets/img/obra/scania-rojo-planta-1600.webp', sm: '/assets/img/obra/scania-rojo-planta-800.webp', pos: 'center 60%' },
   'arriendo-de-maquinaria': { src: '/assets/img/obra/scania-cama-baja-excavadora-1600.webp', sm: '/assets/img/obra/scania-cama-baja-excavadora-800.webp', pos: '70% 55%' },
+  'arriendo-de-camion-aljibe': { src: '/assets/img/obra/flota-scania-noche-1600.webp', sm: '/assets/img/obra/flota-scania-noche-800.webp', pos: 'center 55%' },
 }[s.slug];
 ---
 <Layout title={d.seoTitle || `${s.title} | Nelco SpA`} description={d.seoDescription || s.text}>
@@ -53,8 +54,35 @@ const heroBg = {
       )}
     </div>
   </section>
+  {d.tipos?.length > 0 && (
+    <section class="section section-sand" id="tipos">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Nuestros áridos</p>
+          <h2>Tipos de áridos que vendemos</h2>
+          <p>Te ayudamos a elegir el material según tu obra. Si no sabes cuál necesitas, cuéntanos qué vas a hacer y te orientamos.</p>
+        </div>
+        <ul class="aridos">
+          {d.tipos.map((t) => (
+            <li class:list={['arido reveal', { 'has-foto': t.foto }]}>
+              {t.foto && <img class="arido-foto" src={t.foto} alt={t.fotoAlt || t.nombre} width="600" height="400" loading="lazy" decoding="async" />}
+              <div class="arido-top">
+                <h3>{t.nombre}</h3>
+                <span class="arido-medida">{t.medida}</span>
+              </div>
+              <p>{t.texto}</p>
+              <ul class="arido-usos" aria-label={`Usos de ${t.nombre}`}>
+                {t.usos.map((u) => <li>{u}</li>)}
+              </ul>
+              <a class="arido-cta" href={`/contacto/?servicio=${encodeURIComponent(s.title)}&material=${encodeURIComponent(t.nombre)}`}>Cotizar {t.nombre.toLowerCase()} →</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
   {d.fotos?.length > 0 && (
-    <section class="section section-tight">
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Galería</p>
@@ -77,7 +105,7 @@ const heroBg = {
         <p class="eyebrow">También ofrecemos</p>
         <h2>Otros servicios</h2>
       </div>
-      <div class="cards cards-2">
+      <div class="cards">
         {otros.map((o) => <ServiceCard s={o} />)}
       </div>
     </div>

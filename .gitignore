@@ -5,3 +5,6 @@ _to_delete/
 .astro/
 .env
 .DS_Store
+build-subir-*/
+nelcospa-prueba.zip
+nelcospa-prueba-*.zip

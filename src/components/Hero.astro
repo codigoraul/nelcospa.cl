@@ -1,5 +1,6 @@
 ---
-import { hero, heroSlides } from '../data/site.js';
+import { hero, heroSlides, servicios } from '../data/site.js';
+import Icon from './Icon.astro';
 import { W, pick, srcset } from '../lib/img.js';
 ---
 <section class="hero" aria-roledescription="carrusel" aria-label="Fotos de Nelco SpA">
@@ -29,8 +30,16 @@ import { W, pick, srcset } from '../lib/img.js';
       <a class="btn" href="/contacto/">Solicitar cotización</a>
       <a class="btn btn-ghost" href="/servicios/">Ver servicios</a>
     </div>
-    <ul class="hero-points">
-      {hero.points.map((p) => <li>{p}</li>)}
+    <ul class="hero-services">
+      {servicios.map((s) => (
+        <li>
+          <a href={`/servicios/${s.slug}/`}>
+            <span class="hs-icon"><Icon name={s.icon} /></span>
+            <span class="hs-title">{s.title}</span>
+            <span class="hs-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
   <div class="container hero-dots-wrap">
