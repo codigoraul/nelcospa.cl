@@ -5,7 +5,7 @@ import Servicios from '../components/Servicios.astro';
 import EnTerreno from '../components/EnTerreno.astro';
 import Maquinaria from '../components/Maquinaria.astro';
 import CtaBand from '../components/CtaBand.astro';
-import NelParts from '../components/NelParts.astro';
+import { site } from '../data/site.js';
 import { getContent } from '../lib/wp.js';
 
 // Servicios y flota vienen de WordPress si WP_URL está definido; si no, de src/data/site.js
@@ -14,8 +14,17 @@ const { servicios, flota } = await getContent();
 <Layout>
   <Hero />
   <Servicios items={servicios} />
+  <section class="cta-band cta-band--alta cta-band--foto">
+    <img class="cta-band__bg" src="/assets/img/nelparts-banner.webp" width="945" height="400" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+    <div class="container cta-in">
+      <div>
+        <h2>Repuestos que mantienen tu faena en marcha</h2>
+        <p>Originales y alternativos para camiones y maquinaria pesada.</p>
+      </div>
+      <a class="btn" href={site.nelparts} target="_blank" rel="noopener">Visitar NelParts</a>
+    </div>
+  </section>
   <EnTerreno />
   <Maquinaria items={flota} />
-  <NelParts />
   <CtaBand />
 </Layout>
